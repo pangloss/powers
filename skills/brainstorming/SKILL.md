@@ -198,7 +198,7 @@ is the whole process.
 
 **Understanding the idea:**
 
-- Check out the current project state first (files, docs, recent commits), including the `followups.md` of recently completed plans, which list candidate next steps
+- Check out the current project state first (files, docs, recent commits), including the `followups.md` of recently completed plans, which list candidate next steps. When the user picks one of those options, it is adopted: remove it from its file, with its TL;DR line (and the TL;DR itself once one option remains), and delete the file when no options remain. Commit the removal with the new work's first artifact: the spec, or for bounded work the change itself
 - Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
 - If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → plan → implementation cycle.
 - For appropriately-scoped projects, ask questions one at a time to refine the idea
