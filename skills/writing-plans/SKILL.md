@@ -104,6 +104,37 @@ Every plan starts with:
 
 The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. Drop it when the user says so.
 
+## Follow-Ups
+
+When planning makes the next work clear, write `followups.md` in the plan's directory: the candidate next steps, for the user to read and choose from. A new planning session may start from the option they pick. Skip the file when the next work isn't clear yet.
+
+- **One step out.** Each option is work that could start right after this plan; say nothing about the steps after it.
+- **Short.** With more than one option, open with a TL;DR that names each in one line.
+- **Per option:** why it is a good next step given what this plan sets up, the open points this plan leaves for it, and what to read first. Optionally, **This enables**: one or two high-level features, nothing more.
+- **Not deferred work.** Ideas nobody has thought through yet belong in the project's list of deferred work, not here.
+
+Illustrative shape:
+
+```markdown
+# Follow-ups: <plan name>
+
+**TL;DR**
+- **A. <name>:** <one line>
+- **B. <name>:** <one line>
+
+## A. <name>
+
+**Why:** <what this plan sets up that makes it a good next step>
+
+**Open points this plan leaves:**
+- <point>
+
+**Read first:** <spec, ADR and doc sections>
+
+**This enables:**
+- <high-level feature>
+```
+
 ## Contract Check
 
 A task can be executed without guessing what done means. These are plan failures:
@@ -126,6 +157,7 @@ After writing the plan, check it against the spec:
 3. **Interface consistency:** every Consumes matches a Produces exactly, in name and type.
 4. **Review Focus:** the five uncovered input classes are listed, each with its test added to the owning task.
 5. **Spikes:** every cited spike exists in the spike directory, runs with its recorded command, and prints the recorded result.
+6. **Follow-ups:** if written, every option is one step out, and a TL;DR leads when there is more than one.
 
 Fix issues inline and move on.
 
