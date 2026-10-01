@@ -31,7 +31,7 @@ Illustrative kickoff:
 ```text
 Continue the billing service in ~/dev/shop.
 Branches: build on main; work on invoice-export (create it from main); merge back into main when I say so.
-Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:writing-plans ("Executing a Plan").
+Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:executing-plans.
 This handoff is saved at docs/plans/2026-01-15-invoice-export/handoff-20260115-1630.md: read it, delete it and commit the deletion.
 Waiting on me: nothing.
 ```

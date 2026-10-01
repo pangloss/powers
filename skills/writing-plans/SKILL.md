@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have an approved spec or requirements for a multi-step task, before touching code, and when executing a plan written this way
+description: Use when you have an approved spec or requirements for a multi-step task, before touching code
 ---
 
 # Writing Plans
@@ -48,7 +48,7 @@ Every plan starts with:
 ```markdown
 # [Feature Name] Implementation Plan
 
-> Executed by the main agent per powers:writing-plans, section "Executing a Plan". Tick each box as it completes.
+> Executed by the main agent per powers:executing-plans. Tick each box as it completes.
 
 **Status:** draft | approved | executing | executed YYYY-MM-DD
 **Goal:** [one sentence]
@@ -133,14 +133,15 @@ Fix issues inline and move on.
 
 > "Plan saved to `<path>`. Please review it: does it capture what you want?"
 
-Wait for approval. Then set the status to approved, commit the plan, and execute it.
+Wait for approval. Then set the status to approved, commit the plan, and execute it with powers:executing-plans.
 
-## Executing a Plan
+## How the Plan Will Be Executed
 
-The main agent executes the plan itself, task by task. It writes all of the code; a subagent may perform only a step marked Delegable, and the main agent then reviews its diff and makes the commit.
+The main agent executes the plan with powers:executing-plans. Write for that:
 
-1. **Start:** if the plan's directory holds `handoff-*.md` files, resume from them first, per powers:handoff. Read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the status to executing.
-2. **Each task:** write its tests first and watch them fail; implement; run every step's command and compare the output with its Expected line; update the docs it names; commit, ticking the task's boxes in the plan file in the same commit. The ticked boxes and `git log` are the progress record: after a context compaction, trust them over memory.
-3. **When the plan is wrong** (a step contradicts the spec, interfaces disagree, a command cannot work): make the smallest change that satisfies the spec and record it under the task as `Ruling: <what changed> — <why> — <cost if wrong>`. A ruling that changes a design decision also goes into the project's docs.
-4. **Stop and ask** only for an irreversible or destructive operation, a security-sensitive action, a side effect outside the repository (a merge, a push to a shared branch, a publish), or a plan so broken that every path forward is a guess.
-5. **Finish:** set the status to executed with the date and commit. In the final message, list every ruling and every review finding left unfixed, so the user sees each decision made on their behalf.
+- It works through the tasks in order, test-first, comparing each command's output with its Expected line, so every command needs one.
+- Ticked boxes and one commit per task are its progress record, so steps are checkboxes and every task ends in a commit.
+- Where the plan turns out wrong, it records a ruling and keeps going: the plan need not foresee everything, but it must say what done means.
+- It hands a step to a subagent only when the step is marked Delegable, so mark the steps that are mechanical and fully specified.
+- It stops only for destructive, security-sensitive or out-of-repository actions, or where a step says to ask, so mark any step that needs the user's go-ahead.
+- It writes source fresh and leaves spike code and its comments with the plan, which is why spikes are cited, not inlined.

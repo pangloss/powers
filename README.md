@@ -1,18 +1,19 @@
 # Powers
 
-A three-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
+A four-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
 
 | Skill | Use |
 | --- | --- |
 | `powers:brainstorming` | Turn an idea into an approved design, through the spike, bounded or architectural path. |
-| `powers:writing-plans` | Turn an approved spec into a plan of task contracts, and execute it. |
+| `powers:writing-plans` | Turn an approved spec into a plan of task contracts. |
+| `powers:executing-plans` | Execute such a plan, with the main agent writing the code. |
 | `powers:handoff` | Hand in-flight work to a fresh session through the repo and a short kickoff text, and resume from one. |
 
 ## Why it differs from superpowers
 
 - **The main agent does the work.** Superpowers hands each task to a fresh subagent. Here the main agent, which holds the context and answers for what lands, writes the code. A subagent may perform only a plan step marked Delegable, and the main agent reviews its diff and makes the commit.
 - **Plans are contracts, not code.** A task lists its files, interfaces, tests with expected values or oracles, and done criteria. Code appears only as a spike, an executable experiment the planner ran to settle a risky decision, kept in a directory beside the plan and cited by it, or as a snippet that explains a nuance. Full source in a plan would be a second, never-run copy of the implementation and would turn test-first development into transcription. Comments in spike and snippet code stay with the plan.
-- **No separate execution skill.** Without per-task subagents and verbatim code, executing a plan needs only the short "Executing a Plan" section of `writing-plans`.
+- **A small execution skill.** Without per-task subagents and verbatim code, `executing-plans` is short: how to read a plan, then how to carry it out. `writing-plans` tells the planner only what it needs to know about execution, so neither skill loads text the other's reader does not use.
 - **Docs hold WHAT, WHY and WHERE; code holds HOW.** Specs and plans go where the project's docs conventions say (defaults `docs/specs/` and `docs/plans/`). Plans are kept after execution, marked executed, as history.
 - **Less is loaded.** There is no SessionStart hook. `claude plugin details` puts the plugin's always-on cost at about 95 tokens per session, against about 700 for superpowers. Test-first development, debugging, verification, worktrees and finishing branches are left to the model.
 
@@ -20,6 +21,7 @@ A three-skill Claude Code plugin for turning ideas into approved designs and des
 
 - `brainstorming`: hands off to `powers:writing-plans`; puts specs where the project's docs conventions say; drops the unused spec-reviewer prompt. The visual companion is rebranded and no longer embeds a remote logo image, which, unless telemetry was disabled, sent the plugin version to primeradiant.com whenever a companion page loaded.
 - `writing-plans`: rewritten as above; the plan-reviewer prompt is dropped.
+- `executing-plans`: rewritten from scratch for the main agent; upstream's subagent-driven development is gone.
 - `handoff`: new. It replaces a personal `/handoff` command that piped a long instruction document to the clipboard; the repo now carries the handoff, and plan-tied kickoffs are committed beside the plan.
 - Not carried over: superpowers' other 13 skills, its hooks and its packaging for other tools.
 
