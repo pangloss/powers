@@ -17,7 +17,7 @@ The repository is the handoff. Durable knowledge lives in the project's docs, pl
 2. **Move session-only knowledge into its home.** Deviations from a plan become rulings in the plan; decisions become decision records; gotchas go into the reference or spec; the user's collaboration preferences go into memory. What remains, such as a decision still waiting on the user, goes into the kickoff.
 3. **Cold-start check (optional).** Read what the receiver will read: the project's CLAUDE.md, its docs index, the entry point. Fix any gap in the docs, not in the kickoff. Skip this when context is running low; if unsure how much is left, ask the user, who can see it with `/context`.
 4. **Write the kickoff** in about 5 to 12 lines, worded for the user to paste:
-   - the goal and the repository path;
+   - the goal and the repository path. The user starts the session there, and CLAUDE.md and memory then load on their own, so the kickoff never asks for them to be read;
    - **branches:** the branch to build on and the branch to merge into, named explicitly whenever the work is not on the default branch (`main` and `master` are interchangeable);
    - where to start reading and the first action;
    - the skill to use;
@@ -31,7 +31,7 @@ Illustrative kickoff:
 ```text
 Continue the billing service in ~/dev/shop.
 Branches: build on main; work on invoice-export (create it from main); merge back into main when I say so.
-Start: read CLAUDE.md, then execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:writing-plans ("Executing a Plan").
+Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:writing-plans ("Executing a Plan").
 This handoff is saved at docs/plans/2026-01-15-invoice-export/handoff-20260115-1630.md: read it, delete it and commit the deletion.
 Waiting on me: nothing.
 ```
