@@ -139,7 +139,7 @@ Wait for approval. Then set the status to approved, commit the plan, and execute
 
 The main agent executes the plan itself, task by task. It writes all of the code; a subagent may perform only a step marked Delegable, and the main agent then reviews its diff and makes the commit.
 
-1. **Start:** read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the status to executing.
+1. **Start:** if the plan's directory holds `handoff-*.md` files, resume from them first, per powers:handoff. Read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the status to executing.
 2. **Each task:** write its tests first and watch them fail; implement; run every step's command and compare the output with its Expected line; update the docs it names; commit, ticking the task's boxes in the plan file in the same commit. The ticked boxes and `git log` are the progress record: after a context compaction, trust them over memory.
 3. **When the plan is wrong** (a step contradicts the spec, interfaces disagree, a command cannot work): make the smallest change that satisfies the spec and record it under the task as `Ruling: <what changed> — <why> — <cost if wrong>`. A ruling that changes a design decision also goes into the project's docs.
 4. **Stop and ask** only for an irreversible or destructive operation, a security-sensitive action, a side effect outside the repository (a merge, a push to a shared branch, a publish), or a plan so broken that every path forward is a guess.

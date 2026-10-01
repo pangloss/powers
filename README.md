@@ -1,11 +1,12 @@
 # Powers
 
-A two-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
+A three-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
 
 | Skill | Use |
 | --- | --- |
 | `powers:brainstorming` | Turn an idea into an approved design, through the spike, bounded or architectural path. |
 | `powers:writing-plans` | Turn an approved spec into a plan of task contracts, and execute it. |
+| `powers:handoff` | Hand in-flight work to a fresh session through the repo and a short kickoff text, and resume from one. |
 
 ## Why it differs from superpowers
 
@@ -19,6 +20,7 @@ A two-skill Claude Code plugin for turning ideas into approved designs and desig
 
 - `brainstorming`: hands off to `powers:writing-plans`; puts specs where the project's docs conventions say; drops the unused spec-reviewer prompt. The visual companion is rebranded and no longer embeds a remote logo image, which, unless telemetry was disabled, sent the plugin version to primeradiant.com whenever a companion page loaded.
 - `writing-plans`: rewritten as above; the plan-reviewer prompt is dropped.
+- `handoff`: new. It replaces a personal `/handoff` command that piped a long instruction document to the clipboard; the repo now carries the handoff, and plan-tied kickoffs are committed beside the plan.
 - Not carried over: superpowers' other 13 skills, its hooks and its packaging for other tools.
 
 ## Install
