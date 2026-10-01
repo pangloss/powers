@@ -13,7 +13,7 @@ Write for the agent that executes the plan: one that has read the spec and the p
 
 **Announce at start:** "I'm using powers:writing-plans to write the implementation plan."
 
-**Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. Plans are kept after execution, marked executed: they are the history of how the work was done, while the specs and docs stay the source of truth.
+**Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. The plan's spikes go in a directory beside it with the same name: `docs/plans/YYYY-MM-DD-<feature-name>/`. Plans and their spikes are kept after execution, marked executed: they are the history of how the work was done, while the specs and docs stay the source of truth.
 
 ## Scope Check
 
@@ -36,10 +36,10 @@ A task is the smallest unit that carries its own test cycle and is worth reviewi
 
 A plan carries code in exactly two forms, each under its label:
 
-- **Spike.** When a decision carries technical risk (will this library handle the case, which approach is fast enough, does the API behave as documented), run a throwaway experiment while planning, before the plan commits to an approach. Record the question, the spike code, what it showed and the decision in the plan's Decisions section. A decision that outlives the plan also goes into the project's docs.
-- **Snippet.** When a few lines of code explain a nuance better than prose: a boundary condition, an awkward call sequence, the shape of a tricky structure. Mark it illustrative.
+- **Spike.** When a decision carries technical risk (will this library handle the case, which approach is fast enough, does the API behave as documented), the planner writes an experiment, runs it, and only then commits the plan to an approach. Each spike is one executable file in the plan's spike directory: a shebang, the executable bit, its dependencies declared inline (for Python, PEP 723 metadata run by `uv run --script`), and its inputs passed as arguments. It runs with one command and prints what it showed. The plan cites each spike by path and command, with the result of the planner's own run and the decision it settled; the spike's code stays in its file. A decision that outlives the plan also goes into the project's docs.
+- **Snippet.** When a few lines of code explain a nuance better than prose: a boundary condition, an awkward call sequence, the shape of a tricky structure. Inline it in the plan, marked illustrative.
 
-Interface signatures are the only other code-like text. Implementation and test code are written during execution, in the source. Plan code may carry comments; source written from it follows the project's own conventions, so plan comments stay in the plan.
+Interface signatures are the only other code-like text in the plan. Implementation and test code are written during execution, in the source. Spike and snippet code may carry comments; source written from them follows the project's own conventions, so their comments stay with the plan. Exclude spike directories from the project's source checks (linters, type checkers, comment scans).
 
 ## Plan Document Header
 
@@ -62,7 +62,7 @@ Every plan starts with:
 
 ## Decisions Made While Planning
 
-[Each spike: question, the code that settled it, what it showed, the decision, and the doc it was recorded in, if any. "None" if no decision needed a spike.]
+[One entry per spike: the question, the spike's path and the command that runs it, what the planner's run showed, the decision, and the doc it was recorded in, if any. "None" if no decision needed a spike.]
 
 ## Review Focus
 
@@ -114,7 +114,8 @@ A task can be executed without guessing what done means. These are plan failures
 - "similar to Task N": restate the contract, because execution may resume mid-plan after compaction
 - a test with no concrete expected value and no named oracle
 - an interface consumed but never produced
-- implementation code outside a labeled spike or snippet
+- implementation code in the plan, or spike code inlined instead of kept in the spike directory
+- a spike cited but never run, or a recorded result that is not the output of the planner's run
 
 ## Self-Review
 
@@ -124,6 +125,7 @@ After writing the plan, check it against the spec:
 2. **Contract check:** none of the failures above.
 3. **Interface consistency:** every Consumes matches a Produces exactly, in name and type.
 4. **Review Focus:** the five uncovered input classes are listed, each with its test added to the owning task.
+5. **Spikes:** every cited spike exists in the spike directory, runs with its recorded command, and prints the recorded result.
 
 Fix issues inline and move on.
 
