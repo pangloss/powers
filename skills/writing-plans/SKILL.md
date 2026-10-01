@@ -13,7 +13,7 @@ Write for the agent that executes the plan: one that has read the spec and the p
 
 **Announce at start:** "I'm using powers:writing-plans to write the implementation plan."
 
-**Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. The plan's spikes go in a directory beside it with the same name: `docs/plans/YYYY-MM-DD-<feature-name>/`. Plans and their spikes are kept after execution, marked executed: they are the history of how the work was done, while the specs and docs stay the source of truth.
+**Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. The plan's spikes go in a directory beside it with the same name: `docs/plans/YYYY-MM-DD-<feature-name>/`. After execution, a plan and its spikes move to `docs/completed-plans/`, a sibling folder, and stay there as the history of how the work was done, while the specs and docs stay the source of truth.
 
 ## Scope Check
 
