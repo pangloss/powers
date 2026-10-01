@@ -40,9 +40,10 @@ Waiting on me: nothing.
 
 A session that receives a kickoff, or is about to execute a plan, checks the plan's directory for `handoff-*.md` files.
 
-- **Exactly one, consistent with the repository:** read it, delete it, commit the deletion, then follow it.
+- **Exactly one, which the user's message refers to (by pasting its kickoff, or by asking to continue or resume) and which is consistent with the repository:** read it, delete it, commit the deletion, then follow it.
 - **Ambiguous:** ask the user which instructions to follow before deleting or following anything. A handoff is ambiguous when:
   - the plan's directory holds more than one;
   - its starting point disagrees with the plan's ticked boxes or `git log`;
   - its branches don't fit the repository's branches, or the working tree has uncommitted changes;
-  - the user's own message says something different.
+  - the user's own message says something different;
+  - the user's message does not refer to it, for example asking to start the plan rather than continue it: the user may have reverted earlier work.
