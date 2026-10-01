@@ -38,4 +38,11 @@ Waiting on me: nothing.
 
 ## Resuming
 
-A session that receives a kickoff, or finds `handoff-*.md` files in the directory of a plan it is about to execute, reads them oldest first, deletes them, commits the deletion, and then follows them.
+A session that receives a kickoff, or is about to execute a plan, checks the plan's directory for `handoff-*.md` files.
+
+- **Exactly one, consistent with the repository:** read it, delete it, commit the deletion, then follow it.
+- **Ambiguous:** ask the user which instructions to follow before deleting or following anything. A handoff is ambiguous when:
+  - the plan's directory holds more than one;
+  - its starting point disagrees with the plan's ticked boxes or `git log`;
+  - its branches don't fit the repository's branches, or the working tree has uncommitted changes;
+  - the user's own message says something different.

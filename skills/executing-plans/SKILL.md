@@ -21,7 +21,7 @@ The main agent executes the plan itself, task by task, and writes all of the cod
 
 ## Executing
 
-1. **Start:** if the plan's directory holds `handoff-*.md` files, resume from them first, per powers:handoff. Read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the plan's status to executing.
+1. **Start:** check the plan's directory for `handoff-*.md` files and resume from them per powers:handoff, including its rule to ask the user when the handoff is ambiguous. Read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the plan's status to executing.
 2. **Each task:** write its tests first and watch them fail; implement; run every step's command and compare the output with its Expected line; update the docs it names; commit, ticking the task's boxes in the plan file in the same commit. The ticked boxes and `git log` are the progress record: after a context compaction, trust them over memory.
 3. **Delegation:** a subagent may perform a step marked Delegable. Review its diff, then make the commit yourself.
 4. **When the plan is wrong** (a step contradicts the spec, interfaces disagree, a command cannot work): make the smallest change that satisfies the spec and record it under the task as `Ruling: <what changed> — <why> — <cost if wrong>`. A ruling that changes a design decision also goes into the project's docs. Rulings repair the plan in place; the plan is not rewritten.
