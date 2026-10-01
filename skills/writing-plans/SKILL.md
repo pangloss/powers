@@ -1,92 +1,72 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: Use when you have an approved spec or requirements for a multi-step task, before touching code, and when executing a plan written this way
 ---
 
 # Writing Plans
 
 ## Overview
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+A plan turns an approved spec into ordered tasks that the main agent then carries out itself. Each task is a **contract**: the files it touches, the interfaces it produces and consumes, the tests that prove it, and the condition that marks it done. The plan also records the decisions made while planning. The implementation itself is written once, in the source, during execution.
 
-Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
+Write for the agent that executes the plan: one that has read the spec and the project's docs. Point to them by section; the plan restates nothing they already say.
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+**Announce at start:** "I'm using powers:writing-plans to write the implementation plan."
 
-**Context:** If working in an isolated worktree, it should have been created via the `superpowers:using-git-worktrees` skill at execution time.
-
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. Plans are kept after execution, marked executed: they are the history of how the work was done, while the specs and docs stay the source of truth.
 
 ## Scope Check
 
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+If the spec covers several independent subsystems, it should have been split during brainstorming. If it wasn't, propose one plan per subsystem. Each plan produces working, testable software on its own.
 
 ## File Structure
 
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
+Before defining tasks, map the files to create or modify and what each one is responsible for. This locks in the decomposition:
 
-- Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
-- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
-- Files that change together should live together. Split by responsibility, not by technical layer.
-- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
-
-This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
+- Units with clear boundaries and well-defined interfaces; one responsibility per file.
+- Smaller, focused files over large ones that do too much.
+- Files that change together live together: split by responsibility, not by technical layer.
+- In existing codebases, follow established patterns.
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+A task is the smallest unit that carries its own test cycle and is worth reviewing on its own. Fold setup, configuration and documentation steps into the task whose deliverable needs them. Split only where a reviewer could reject one task while approving its neighbor. Each task ends with an independently testable deliverable.
 
-## Bite-Sized Task Granularity
+## Code in a Plan
 
-**Each step is one action (2-5 minutes):**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+A plan carries code in exactly two forms, each under its label:
+
+- **Spike.** When a decision carries technical risk (will this library handle the case, which approach is fast enough, does the API behave as documented), run a throwaway experiment while planning, before the plan commits to an approach. Record the question, the spike code, what it showed and the decision in the plan's Decisions section. A decision that outlives the plan also goes into the project's docs.
+- **Snippet.** When a few lines of code explain a nuance better than prose: a boundary condition, an awkward call sequence, the shape of a tricky structure. Mark it illustrative.
+
+Interface signatures are the only other code-like text. Implementation and test code are written during execution, in the source. Plan code may carry comments; source written from it follows the project's own conventions, so plan comments stay in the plan.
 
 ## Plan Document Header
 
-**Every plan MUST start with this header:**
+Every plan starts with:
 
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> Executed by the main agent per powers:writing-plans, section "Executing a Plan". Tick each box as it completes.
 
-**Goal:** [One sentence describing what this builds]
-
-**Architecture:** [2-3 sentences about approach]
-
-**Tech Stack:** [Key technologies/libraries]
-
-**Spec:** [path to the spec/design doc this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+**Status:** draft | approved | executing | executed YYYY-MM-DD
+**Goal:** [one sentence]
+**Spec:** [path; the plan argues from it, and the spec wins any conflict]
+**Architecture:** [2-3 sentences]
+**Tech Stack:** [key technologies and libraries]
 
 ## Global Constraints
 
-[The spec's project-wide requirements — version floors, dependency limits,
-naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
+[Project-wide requirements: version floors, dependency limits, conventions, tolerances. One line each, exact values copied verbatim from the spec or project docs. Every task implicitly includes them.]
+
+## Decisions Made While Planning
+
+[Each spike: question, the code that settled it, what it showed, the decision, and the doc it was recorded in, if any. "None" if no decision needed a spike.]
 
 ## Review Focus
 
-[The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
-— one line each, naming the input or condition and the behavior a
-reasonable person would expect, most likely first. The spec is a vision
-document: it says what the software must do, not everything it will
-meet, and its silence on an input is not permission for that input to
-break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
+[The five input classes or failure modes the spec implies but no task's tests exercise that are most likely to bite a person using this software: one line each, naming the input or condition and the behavior a reasonable person would expect, most likely first. The spec's silence on an input is not permission for that input to break the program. For each line, add the test that pins it to the task that owns the code.]
 
 ---
 ```
@@ -96,97 +76,69 @@ owns the code, in that task's own step style.]
 ````markdown
 ### Task N: [Component Name]
 
+**Implements:** [spec and reference sections, as links]
+
 **Files:**
 - Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
+- Modify: `exact/path/to/existing.py`
+- Test: `tests/exact/path/to/test_file.py`
 
 **Interfaces:**
-- Consumes: [what this task uses from earlier tasks — exact signatures]
-- Produces: [what later tasks rely on — exact function names, parameter
-  and return types. A task's implementer sees only their own task; this
-  block is how they learn the names and types neighboring tasks use.]
+- Consumes: [exact names and signatures from earlier tasks]
+- Produces: [exact names, parameter and return types that later tasks rely on]
 
-- [ ] **Step 1: Write the failing test**
+**Tests first:**
+- `test_name`: [behavior], expecting [concrete value, or the oracle that supplies it: a fixture, a reference row, a property]
 
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
+**Steps:**
+- [ ] Write the tests above; run `<command>`. Expected: fail, because [reason]
+- [ ] Implement until `<command>` passes. Expected: [N passed]
+- [ ] Run `<lint, type check or other verification>`. Expected: [clean]
+- [ ] Update docs: [which docs, what changes]
+- [ ] Commit: `<message>`
 
-- [ ] **Step 2: Run test to verify it fails**
+**Done when:** [checkable criteria]
 
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-- [ ] **Step 3: Write minimal implementation**
-
-```python
-def function(input):
-    return expected
-```
-
-- [ ] **Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
+**Delegable:** [optional: a step that is mechanical and fully specified]
 ````
 
-## No Placeholders
+The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. Drop it when the user says so.
 
-Every step must contain the actual content an engineer needs. These are **plan failures** — never write them:
-- "TBD", "TODO", "implement later", "fill in details"
-- "Add appropriate error handling" / "add validation" / "handle edge cases"
-- "Write tests for the above" (without actual test code)
-- "Similar to Task N" (repeat the code — the engineer may be reading tasks out of order)
-- Steps that describe what to do without showing how (code blocks required for code steps)
-- References to types, functions, or methods not defined in any task
+## Contract Check
+
+A task can be executed without guessing what done means. These are plan failures:
+
+- "TBD", "TODO", "fill in later"
+- "add appropriate error handling" or "handle edge cases" without naming the cases and the expected behavior
+- "write tests for the above" without named tests and expected values
+- "similar to Task N": restate the contract, because execution may resume mid-plan after compaction
+- a test with no concrete expected value and no named oracle
+- an interface consumed but never produced
+- implementation code outside a labeled spike or snippet
 
 ## Self-Review
 
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
+After writing the plan, check it against the spec:
 
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
+1. **Spec coverage:** every requirement maps to a task. Add a task for any that doesn't.
+2. **Contract check:** none of the failures above.
+3. **Interface consistency:** every Consumes matches a Produces exactly, in name and type.
+4. **Review Focus:** the five uncovered input classes are listed, each with its test added to the owning task.
 
-**2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
+Fix issues inline and move on.
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+## Handoff
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+> "Plan saved to `<path>`. Please review it: does it capture what you want?"
 
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+Wait for approval. Then set the status to approved, commit the plan, and execute it.
 
-## Execution Handoff
+## Executing a Plan
 
-After saving and self-reviewing the plan, link it for your human partner
-to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
-them to review the plan and choose an execution method before implementation.
+The main agent executes the plan itself, task by task. It writes all of the code; a subagent may perform only a step marked Delegable, and the main agent then reviews its diff and makes the commit.
 
-**When no execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Which execution approach would you prefer?**
-
-- **Subagent-driven** - A fresh subagent implements each task and a fresh reviewer checks it before the next one starts, then a whole-branch review at the end. Most thorough; costs a fresh context per task and per review.
-- **Native** - I implement every task myself in this session, the way this harness runs work, then one fresh reviewer on the most capable model checks the whole branch. Cheapest and fastest; no independent review until the end. Runs well with a mid-tier session model, since the plan carries the design.
-
-**For this plan I recommend <one of the two>, because <one sentence from the plan: how much the tasks depend on each other's interfaces, how many there are, what a shipped mistake would cost>. Does the plan capture what you want, and which approach should we use?"**
-
-**When an execution method has already been supplied:**
-
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Please review the plan. Does it capture what you want?"**
-
-**If Subagent-driven chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-
-**If Native chosen:**
-- **REQUIRED SUB-SKILL:** Use superpowers:executing-plans
+1. **Start:** read the spec and the plan. Where one task consumes what another produces, check that they match, and settle any mismatch with the spec as the authority. Set the status to executing.
+2. **Each task:** write its tests first and watch them fail; implement; run every step's command and compare the output with its Expected line; update the docs it names; commit, ticking the task's boxes in the plan file in the same commit. The ticked boxes and `git log` are the progress record: after a context compaction, trust them over memory.
+3. **When the plan is wrong** (a step contradicts the spec, interfaces disagree, a command cannot work): make the smallest change that satisfies the spec and record it under the task as `Ruling: <what changed> — <why> — <cost if wrong>`. A ruling that changes a design decision also goes into the project's docs.
+4. **Stop and ask** only for an irreversible or destructive operation, a security-sensitive action, a side effect outside the repository (a merge, a push to a shared branch, a publish), or a plan so broken that every path forward is a guess.
+5. **Finish:** set the status to executed with the date and commit. In the final message, list every ruling and every review finding left unfixed, so the user sees each decision made on their behalf.

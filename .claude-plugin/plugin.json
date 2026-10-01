@@ -1,0 +1,11 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "powers",
+  "version": "0.1.0",
+  "description": "Brainstorm ideas into approved designs, then plan and execute them with the main agent doing the work. Forked from superpowers.",
+  "author": {
+    "name": "Darrick Wiebe"
+  },
+  "license": "MIT",
+  "keywords": ["brainstorming", "design", "specs", "planning"]
+}
