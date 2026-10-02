@@ -7,7 +7,7 @@ A four-skill Claude Code plugin for turning ideas into approved designs and desi
 | `powers:brainstorming` | Turn an idea into an approved design, through the spike, bounded or architectural path. |
 | `powers:writing-plans` | Turn an approved spec into a plan of task contracts. |
 | `powers:executing-plans` | Execute such a plan, with the main agent writing the code. |
-| `powers:handoff` | Hand in-flight work to a fresh session through the repo and a short kickoff text, and resume from one. |
+| `powers:handoff` | Hand in-flight work to a fresh session through the repo and a short kickoff text. |
 
 ## Why it differs from superpowers
 
@@ -23,7 +23,7 @@ A four-skill Claude Code plugin for turning ideas into approved designs and desi
 - `brainstorming`: hands off to `powers:writing-plans`; puts specs where the project's docs conventions say; drops the unused spec-reviewer prompt. The visual companion is rebranded and no longer embeds a remote logo image, which, unless telemetry was disabled, sent the plugin version to primeradiant.com whenever a companion page loaded.
 - `writing-plans`: rewritten as above; the plan-reviewer prompt is dropped.
 - `executing-plans`: rewritten from scratch for the main agent; upstream's subagent-driven development is gone.
-- `handoff`: new. It replaces a personal `/handoff` command that piped a long instruction document to the clipboard; the repo now carries the handoff, and plan-tied kickoffs are committed beside the plan.
+- `handoff`: new. It replaces a personal `/handoff` command that piped a long instruction document to the clipboard; the repo now carries the work, plan-tied kickoffs are committed beside the plan as `resume-*.md` notes that `executing-plans` picks up, and a kickoff never calls itself a handoff, so the receiving session goes straight to the work.
 - Not carried over: superpowers' other 13 skills, its hooks and its packaging for other tools.
 
 ## Install
