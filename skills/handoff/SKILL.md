@@ -16,7 +16,7 @@ The repository carries the work: durable knowledge lives in the project's docs, 
 1. **Commit the work.** Leave a clean working tree, or name in the kickoff exactly what is deliberately left uncommitted.
 2. **Move session-only knowledge into its home.** Deviations from a plan become rulings in the plan; decisions become decision records; gotchas go into the reference or spec; the user's collaboration preferences go into memory. What remains, such as a decision still waiting on the user, goes into the kickoff.
 3. **Cold-start check (optional).** Read what the receiver will read: the project's CLAUDE.md, its docs index, the entry point. Fix any gap in the docs, not in the kickoff. Skip this when context is running low; if unsure how much is left, ask the user, who can see it with `/context`.
-4. **Write the kickoff** in about 5 to 12 lines, worded for the user to paste and phrased as instructions for the work itself. Open with "Resume the <work> in <repo>." or "If you're asked to take up the <work> in <repo>, here's how to start." The kickoff never calls itself a handoff or names this skill, so the receiver goes straight to the work instead of looking up how handoffs work. It covers:
+4. **Write the kickoff** in about 5 to 12 lines, worded for the user to paste and phrased as instructions for the work itself. Always open with "If you're asked to, resume the <work> in <repo>.": an agent that comes across a saved copy without being asked then leaves it alone. The kickoff never calls itself a handoff or names this skill, so the receiver goes straight to the work instead of looking up how handoffs work. It covers:
    - the goal and the repository path. The user starts the session there, and CLAUDE.md and memory then load on their own, so the kickoff never asks for them to be read;
    - **branches:** the branch to build on and the branch to merge into, named explicitly whenever the work is not on the default branch (`main` and `master` are interchangeable);
    - where to start reading and the first action;
@@ -29,7 +29,7 @@ The repository carries the work: durable knowledge lives in the project's docs, 
 Illustrative kickoff:
 
 ```text
-Resume the invoice export in ~/dev/shop.
+If you're asked to, resume the invoice export in ~/dev/shop.
 Branches: build on main; work on invoice-export (create it from main); merge back into main when I say so.
 Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:executing-plans.
 These notes are also saved at docs/plans/2026-01-15-invoice-export/resume-20260115-1630.md: delete that file and commit the deletion before starting.
