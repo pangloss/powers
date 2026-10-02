@@ -112,7 +112,7 @@ When planning makes the next work clear, write `followups.md` in the plan's dire
 - **Short.** With more than one option, open with a TL;DR that names each in one line.
 - **Per option:** why it is a good next step given what this plan sets up, the open points this plan leaves for it, and what to read first. Optionally, **This enables**: one or two high-level features, nothing more.
 - **Not deferred work.** Ideas nobody has thought through yet belong in the project's list of deferred work, not here.
-- **Adopted options leave the file.** When later work adopts an option, the adopting session removes it, as powers:brainstorming describes; the file is deleted once no options remain.
+- **Adopted options leave every file.** Several plans may suggest the same next work. When later work adopts it, the adopting session takes in each file's perspective on it, then removes the option from every file that suggests it, as powers:brainstorming describes; a file is deleted once no options remain.
 
 Illustrative shape:
 
