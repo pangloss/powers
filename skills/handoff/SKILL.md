@@ -26,7 +26,7 @@ The repository carries the work: durable knowledge lives in the project's docs, 
 5. **Save it if the work belongs to a plan:** write the kickoff to `resume-YYYYMMDD-HHMM.md` (local time) in the plan's directory, the one beside the plan with the plan's name, and commit it. Work not tied to a plan is never written to a file.
 6. **Show it** in a fenced `text` code block, ready to copy into the next session.
 
-Illustrative kickoff:
+Illustrative handoff:
 
 ```text
 If you're asked to, resume the invoice export in ~/dev/shop.
@@ -35,3 +35,5 @@ Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked t
 These notes are also saved at docs/plans/2026-01-15-invoice-export/resume-20260115-1630.md: delete that file and commit the deletion before starting.
 Waiting on me: nothing.
 ```
+
+For the text given to the user in a copyable block, don't prefix with "If you're asked to" since pasting the block is asking the new agent to do the work.
