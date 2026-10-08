@@ -33,7 +33,6 @@ If you're asked to, resume the invoice export in ~/dev/shop.
 Branches: build on main; work on invoice-export (create it from main); merge back into main when I say so.
 Start: execute docs/plans/2026-01-15-invoice-export.md from its first unticked task, using powers:executing-plans.
 These notes are also saved at docs/plans/2026-01-15-invoice-export/resume-20260115-1630.md: delete that file and commit the deletion before starting.
-Waiting on me: nothing.
 ```
 
 For the text given to the user in a copyable block, don't prefix with "If you're asked to" since pasting the block is asking the new agent to do the work.
