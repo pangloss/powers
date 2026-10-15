@@ -1,6 +1,6 @@
 # Powers
 
-A four-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
+A five-skill Claude Code plugin for turning ideas into approved designs and designs into executed plans, plus a check on every dependency it adds. Forked from [superpowers](https://github.com/obra/superpowers) 6.4.1 by Jesse Vincent; the first commit is the unmodified upstream import, so `git log -p` shows every change against it.
 
 | Skill | Use |
 | --- | --- |
@@ -8,6 +8,7 @@ A four-skill Claude Code plugin for turning ideas into approved designs and desi
 | `powers:writing-plans` | Turn an approved spec into a plan of task contracts. |
 | `powers:executing-plans` | Execute such a plan, with the main agent writing the code. |
 | `powers:handoff` | Hand in-flight work to a fresh session through the repo and a short kickoff text. |
+| `powers:dependency-vetting` | Verify a package or tool is authentic, by following the link from its upstream project to the install command, before adding or recommending it. |
 
 ## Why it differs from superpowers
 
@@ -24,6 +25,7 @@ A four-skill Claude Code plugin for turning ideas into approved designs and desi
 - `writing-plans`: rewritten as above; the plan-reviewer prompt is dropped.
 - `executing-plans`: rewritten from scratch for the main agent; upstream's subagent-driven development is gone.
 - `handoff`: new. It replaces a personal `/handoff` command that piped a long instruction document to the clipboard; the repo now carries the work, plan-tied kickoffs are committed beside the plan as `resume-*.md` notes that `executing-plans` picks up, and a kickoff never calls itself a handoff, so the receiving session goes straight to the work.
+- `dependency-vetting`: copied unchanged from [SuperMatt](https://github.com/svyatov/supermatt) 0.20.1 by Leonid Svyatov and Matt Pocock (MIT), without its OpenAI agent metadata.
 - Not carried over: superpowers' other 13 skills, its hooks and its packaging for other tools.
 
 ## Install
@@ -48,4 +50,4 @@ For new features, projects or design work, start with powers:brainstorming.
 
 ## License
 
-MIT; see [LICENSE](LICENSE). Jesse Vincent's original notice is retained.
+MIT; see [LICENSE](LICENSE). Jesse Vincent's original notice is retained, and SuperMatt's for `dependency-vetting`.
