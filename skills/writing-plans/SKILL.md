@@ -102,7 +102,7 @@ Every plan starts with:
 **Delegable:** [optional: a step that is mechanical and fully specified]
 ````
 
-The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. Drop it when the user says so.
+The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. The fixes go in a single commit; a finding gets a commit of its own only when its fix is extensive work. Drop the review pass when the user says so.
 
 ## Follow-Ups
 
