@@ -106,35 +106,13 @@ The last task of every plan is a review pass: run the built-in code-review skill
 
 ## Follow-Ups
 
-When planning makes the next work clear, write `followups.md` in the plan's directory: the candidate next steps, for the user to read and choose from. A new planning session may start from the option they pick. Skip the file when the next work isn't clear yet.
+Follow-ups keep good ideas from being lost: work that planning or execution turns up and this plan will not do. The user reads them to choose what comes next. They go in one file for the whole project, where its docs conventions say; default `docs/followups.md`.
 
-- **One step out.** Each option is work that could start right after this plan; say nothing about the steps after it.
-- **Short.** With more than one option, open with a TL;DR that names each in one line.
-- **Per option:** why it is a good next step given what this plan sets up, the open points this plan leaves for it, and what to read first. Optionally, **This enables**: one or two high-level features, nothing more.
-- **Not deferred work.** Ideas nobody has thought through yet belong in the project's list of deferred work, not here.
-- **Adopted options leave every file.** Several plans may suggest the same next work. When later work adopts it, the adopting session takes in each file's perspective on it, then removes the option from every file that suggests it, as powers:brainstorming describes; a file is deleted once no options remain.
-
-Illustrative shape:
-
-```markdown
-# Follow-ups: <plan name>
-
-**TL;DR**
-- **A. <name>:** <one line>
-- **B. <name>:** <one line>
-
-## A. <name>
-
-**Why:** <what this plan sets up that makes it a good next step>
-
-**Open points this plan leaves:**
-- <point>
-
-**Read first:** <spec, ADR and doc sections>
-
-**This enables:**
-- <high-level feature>
-```
+- **Add an entry when there is something to keep:** a candidate next step, a gap, an open question, something to report elsewhere. Planning that turns up nothing adds nothing.
+- **Say what is known, and no more.** Capture the details someone picking the work up would need. Don't invent or elaborate to fill an entry out: one line is enough when one line is all there is. There is no set structure.
+- **Mark each entry with the plan that wanted it.** When the file already holds the same work, add this plan's points and its name to that entry; don't write a second one.
+- **Fit the file:** follow the headings and conventions it already has.
+- **An adopted entry is removed.** When later work adopts an entry, the adopting session carries its details into the design and removes it, as powers:brainstorming describes. So is an entry that is done.
 
 ## Contract Check
 
@@ -158,7 +136,7 @@ After writing the plan, check it against the spec:
 3. **Interface consistency:** every Consumes matches a Produces exactly, in name and type.
 4. **Review Focus:** the five uncovered input classes are listed, each with its test added to the owning task.
 5. **Spikes:** every cited spike exists in the spike directory, runs with its recorded command, and prints the recorded result.
-6. **Follow-ups:** if written, every option is one step out, and a TL;DR leads when there is more than one.
+6. **Follow-ups:** each one added is in the project's follow-ups file, marked with this plan, and says only what is known.
 
 Fix issues inline and move on.
 
