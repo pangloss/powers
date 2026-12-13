@@ -9,11 +9,15 @@ description: Use when you have an approved spec or requirements for a multi-step
 
 A plan turns an approved spec into ordered tasks that the main agent then carries out itself. Each task is a **contract**: the files it touches, the interfaces it produces and consumes, the tests that prove it, and the condition that marks it done. The plan also records the decisions made while planning. The implementation itself is written once, in the source, during execution.
 
-Write for the agent that executes the plan: one that has read the spec and the project's docs. Point to them by section; the plan restates nothing they already say.
+Write for the agent that executes the plan: one that has read the spec and the project's docs. Point to them by section; the plan restates nothing they already say. That agent works in a new session, so nothing said while planning reaches it unless the plan or the spec records it.
 
 **Announce at start:** "I'm using powers:writing-plans to write the implementation plan."
 
 **Save plans to** the location the project's docs conventions name (its CLAUDE.md or docs index); default `docs/plans/YYYY-MM-DD-<feature-name>.md`. The plan's spikes go in a directory beside it with the same name: `docs/plans/YYYY-MM-DD-<feature-name>/`. After execution, a plan and its spikes move to `docs/completed-plans/`, a sibling folder, and stay there as the history of how the work was done, while the specs and docs stay the source of truth.
+
+## Where the Plan Is Written
+
+By default the plan is written in a new session, which powers:brainstorming starts when the spec is approved. That session has the spec and the project's docs, and none of the conversation that produced them. Read the spec in full, and the docs and code it points to, before anything else. Where the spec does not settle something the plan needs, ask the user; don't guess. Record the answer where the project's docs conventions put a design decision, so that the executing session has it too.
 
 ## Scope Check
 
@@ -48,9 +52,10 @@ Every plan starts with:
 ```markdown
 # [Feature Name] Implementation Plan
 
-> Executed by the main agent per powers:executing-plans. Tick each box as it completes.
+> Executed by the main agent per powers:executing-plans, in a session of its own. Tick each box as it completes.
 
 **Status:** draft | approved | executing | executed YYYY-MM-DD
+**Executor:** [the model and the effort level of the session that executes the plan: those the project's conventions name; where they name none, those the difficulty of the work calls for]
 **Goal:** [one sentence]
 **Spec:** [path; the plan argues from it, and the spec wins any conflict]
 **Architecture:** [2-3 sentences]
@@ -119,6 +124,7 @@ Follow-ups keep good ideas from being lost: work that planning or execution turn
 A task can be executed without guessing what done means. These are plan failures:
 
 - "TBD", "TODO", "fill in later"
+- an **Executor** line that lacks the model or the effort level
 - "add appropriate error handling" or "handle edge cases" without naming the cases and the expected behavior
 - "write tests for the above" without named tests and expected values
 - "similar to Task N": restate the contract, because execution may resume mid-plan after compaction
@@ -144,12 +150,22 @@ Fix issues inline and move on.
 
 > "Plan saved to `<path>`. Please review it: does it capture what you want?"
 
-Wait for approval. Then set the status to approved, commit the plan, and execute it with powers:executing-plans.
+Wait for approval. Then set the status to approved and commit the plan.
+
+By default the plan is executed in a new session, not in this one:
+
+- Start it with the harness's tool for starting a session, where it has one (in the Claude desktop app, `start_session`): with a fresh context, not a fork of this conversation, at the model and effort of the plan's **Executor** line.
+- The brief names the plan's path, the branch that holds it and powers:executing-plans, and no more. A brief that has to explain the plan shows a gap in the plan: close the gap in the plan, and commit.
+- Where the harness has no such tool, or cannot set the session's model or effort, give the user the brief to paste into a new session, with the model and effort to start it at.
+- Then tell the user where the plan is being executed, and stop: this session's work is done.
+
+Execute the plan in this session, with powers:executing-plans, only when the user says to execute it here.
 
 ## How the Plan Will Be Executed
 
 The main agent executes the plan with powers:executing-plans. Write for that:
 
+- It runs in a new session, at the model and effort the plan names, and knows only the spec, the plan and the project's docs: whatever it must know is written in one of them.
 - It works through the tasks in order, test-first, comparing each command's output with its Expected line, so every command needs one.
 - Ticked boxes and one commit per task are its progress record, so steps are checkboxes and every task ends in a commit.
 - Where the plan turns out wrong, it records a ruling and keeps going: the plan need not foresee everything, but it must say what done means.

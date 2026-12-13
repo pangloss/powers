@@ -46,7 +46,8 @@ selected path's prerequisites:
 - Architectural: the human partner reviews and approves the written spec,
   then reviews and approves the written implementation plan.
   Conversational design approval only permits writing the spec;
-  written-spec approval only permits invoking powers:writing-plans.
+  written-spec approval only permits starting powers:writing-plans, by
+  default in a new session.
 
 A reply approves the stage actually presented. Approval of an idea or
 feature scope does not approve artifacts that do not exist yet. Resume
@@ -81,7 +82,8 @@ override it:
 - **Architectural** — new projects, new subsystems, changes that
   restructure how components fit together or alter interfaces others
   depend on. Follow the full process: questions, approaches, sectioned
-  design, written spec, then the powers:writing-plans skill.
+  design, written spec, then powers:writing-plans, by default in a new
+  session.
 
 When in doubt between two paths, take the heavier one. The ratchet is
 one-way: hidden complexity discovered mid-task upgrades the path —
@@ -132,10 +134,10 @@ your path and complete them in order.
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Write design doc** — save where the project's docs conventions say (default `docs/specs/YYYY-MM-DD-<topic>-design.md`) and commit
-7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
+6. **Write design doc** — thorough enough that the plan can be written from it in a new session; save where the project's docs conventions say (default `docs/specs/YYYY-MM-DD-<topic>-design.md`) and commit
+7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope, and whether the spec stands alone (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
-9. **Transition to implementation** — invoke powers:writing-plans to create the implementation plan
+9. **Hand off to planning** — by default, start a new session that writes the implementation plan with powers:writing-plans; invoke it in this session only when the user says to
 
 ## Process Flow
 
@@ -156,7 +158,7 @@ digraph brainstorming {
     "Write design doc" [shape=box];
     "Spec self-review\n(fix inline)" [shape=box];
     "User reviews spec?" [shape=diamond];
-    "Invoke powers:writing-plans" [shape=doublecircle];
+    "New session: powers:writing-plans" [shape=doublecircle];
     "Hidden complexity? Upgrade path" [shape=box];
 
     "Classify: spike / bounded / architectural" -> "Present question + probe (2-3 sentences)" [label="spike"];
@@ -177,13 +179,14 @@ digraph brainstorming {
     "Write design doc" -> "Spec self-review\n(fix inline)";
     "Spec self-review\n(fix inline)" -> "User reviews spec?";
     "User reviews spec?" -> "Write design doc" [label="changes requested"];
-    "User reviews spec?" -> "Invoke powers:writing-plans" [label="approved"];
+    "User reviews spec?" -> "New session: powers:writing-plans" [label="approved"];
 }
 ```
 
-**Terminal states are path-bound.** Architectural: the ONLY skill you
-invoke after brainstorming is powers:writing-plans — never frontend-design,
-mcp-builder, or any other implementation skill. Bounded: after
+**Terminal states are path-bound.** Architectural: the ONLY skill that
+follows brainstorming is powers:writing-plans, by default in a new
+session — never frontend-design, mcp-builder, or any other
+implementation skill. Bounded: after
 approval, implementation proceeds directly through the normal
 development workflow; no plan document. Spike: the terminal state is a
 reported recommendation.
@@ -240,6 +243,14 @@ is the whole process.
 
 - Write the validated design (spec) where the project's docs conventions say (its CLAUDE.md or docs index); default `docs/specs/YYYY-MM-DD-<topic>-design.md`
   - (User preferences for spec location override both)
+- Write it for a planner in a new session, who has the spec and the project's docs and none of this conversation. The spec carries everything the plan needs:
+  - the intended outcome and the success criteria;
+  - every decision reached here, with its reason, and the approaches turned down, with theirs;
+  - the constraints, the interfaces, the error behavior and how the work is to be tested;
+  - the paths of the code and docs it relies on;
+  - each question still open, with the default to plan on.
+
+  A decision that exists only in this conversation is lost.
 - Use elements-of-style:writing-clearly-and-concisely skill if available
 - Commit the design document to git
 
@@ -250,19 +261,24 @@ After writing the spec document, look at it with fresh eyes:
 2. **Internal consistency:** Do any sections contradict each other? Does the architecture match the feature descriptions?
 3. **Scope check:** Is this focused enough for a single implementation plan, or does it need decomposition?
 4. **Ambiguity check:** Could any requirement be interpreted two different ways? If so, pick one and make it explicit.
+5. **Stands alone:** Could a planner who has only this spec and the project's docs write the plan without asking what was said in this conversation? Add whatever is missing: a decision, its reason, an approach turned down, a path.
 
 Fix any issues inline. No need to re-review — just fix and move on.
 
 **User Review Gate:**
 After the spec review loop passes, ask the user to review the written spec before proceeding:
 
-> "Spec written and committed to `<path>`. Please review it and let me know if you want to make any changes before we start writing out the implementation plan."
+> "Spec written and committed to `<path>`. Please review it and let me know if you want to make any changes. Once you approve it, I'll start a new session to write the implementation plan."
 
 Wait for the user's response. If they request changes, make them and re-run the spec review loop. Only proceed once the user approves.
 
-**Implementation:**
+**Handoff to planning:**
 
-- Invoke powers:writing-plans to create the implementation plan
+- By default, start a new session that writes the implementation plan with powers:writing-plans. Planning then begins with a clean context and from the spec alone, which is why the spec must stand alone.
+- Start it with the harness's tool for starting a session, where it has one (in the Claude desktop app, `start_session`): with a fresh context, not a fork of this conversation, and at the model and effort the project's conventions name for planning, where they name them. Where the harness has no such tool, give the user the brief to paste into a new session.
+- The brief names the spec's path, the branch that holds it (and its worktree, when it is in one) and powers:writing-plans, and no more. A brief that has to explain the design shows a gap in the spec: close the gap in the spec, and commit.
+- Then tell the user where the plan is being written, and stop: this session's work is done.
+- Invoke powers:writing-plans in this session only when the user says to write the plan here.
 - Do NOT invoke any other skill. powers:writing-plans is the next step.
 
 ## Visual Companion
