@@ -11,6 +11,8 @@ The main agent executes the plan itself, task by task, and writes all of the cod
 
 The plan is executed in a session of its own, at the model and effort its **Executor** line names. By default the planning session starts that session when the plan is approved.
 
+Never send a status update, a report or a question to the session that started this one. Resuming an idle session after its work is done costs a large amount in tokens. The plan's ticked boxes and `git log` are the record of progress; the questions and the final message go to the user, in this session. A message up the chain is sent only when the user has explicitly approved it.
+
 **Announce at start:** "I'm using powers:executing-plans to execute <plan path>."
 
 ## Reading a Plan

@@ -19,6 +19,8 @@ Write for the agent that executes the plan: one that has read the spec and the p
 
 By default the plan is written in a new session, which powers:brainstorming starts when the spec is approved. That session has the spec and the project's docs, and none of the conversation that produced them. Read the spec in full, and the docs and code it points to, before anything else. Where the spec does not settle something the plan needs, ask the user; don't guess. Record the answer where the project's docs conventions put a design decision, so that the executing session has it too.
 
+Never send a status update, a report or a question to the session that started this one. Resuming an idle session after its work is done costs a large amount in tokens. The questions and the request for review go to the user, in this session. A message up the chain is sent only when the user has explicitly approved it.
+
 ## Scope Check
 
 If the spec covers several independent subsystems, it should have been split during brainstorming. If it wasn't, propose one plan per subsystem. Each plan produces working, testable software on its own.
@@ -156,6 +158,7 @@ By default the plan is executed in a new session, not in this one:
 
 - Start it with the harness's tool for starting a session, where it has one (in the Claude desktop app, `start_session`): with a fresh context, not a fork of this conversation, at the model and effort of the plan's **Executor** line.
 - The brief names the plan's path, the branch that holds it and powers:executing-plans, and no more. A brief that has to explain the plan shows a gap in the plan: close the gap in the plan, and commit.
+- The brief never asks the new session to report back, to send status updates or to put its questions to this session. Resuming an idle session after its work is done costs a large amount in tokens. The new session speaks to the user, in its own conversation; a message up the chain, to this session, needs the user's explicit approval. A note that the harness delivers by itself when the new session ends a turn is not a request: do no work on it.
 - Where the harness has no such tool, or cannot set the session's model or effort, give the user the brief to paste into a new session, with the model and effort to start it at.
 - Then tell the user where the plan is being executed, and stop: this session's work is done.
 
