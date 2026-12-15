@@ -94,12 +94,11 @@ Every plan starts with:
 - Consumes: [exact names and signatures from earlier tasks]
 - Produces: [exact names, parameter and return types that later tasks rely on]
 
-**Tests first:**
+**Tests:**
 - `test_name`: [behavior], expecting [concrete value, or the oracle that supplies it: a fixture, a reference row, a property]
 
 **Steps:**
-- [ ] Write the tests above; run `<command>`. Expected: fail, because [reason]
-- [ ] Implement until `<command>` passes. Expected: [N passed]
+- [ ] Implement, with the tests above, until `<command>` passes. Expected: [N passed]
 - [ ] Run `<lint, type check or other verification>`. Expected: [clean]
 - [ ] Update docs: [which docs, what changes]
 - [ ] Commit: `<message>`
@@ -109,9 +108,11 @@ Every plan starts with:
 **Delegable:** [optional: a step that is mechanical and fully specified]
 ````
 
+Tests are written with the code they prove, in whatever order suits the work: a plan has no step that writes a task's tests first and watches them fail. The one exception is a fix for a failure. Its first step is the test that reproduces the failure, with `Expected: fail, because [reason]`, and the fix follows.
+
 A test count in an Expected line is an estimate for the executor to stay close to, not a quota. Name each test for a behavior no other named test asserts: a count never justifies a test that repeats another's assertions, and reaching it never ends the testing that the work needs.
 
-The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. The fixes go in a single commit; a finding gets a commit of its own only when its fix is extensive work. Drop the review pass when the user says so.
+The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each with a test that reproduces the failure before its fix), and report the rest. The fixes go in a single commit; a finding gets a commit of its own only when its fix is extensive work. Drop the review pass when the user says so.
 
 ## Follow-Ups
 
@@ -171,7 +172,7 @@ Execute the plan in this session, with powers:executing-plans, only when the use
 The main agent executes the plan with powers:executing-plans. Write for that:
 
 - It runs in a new session, at the model and effort the plan names, and knows only the spec, the plan and the project's docs: whatever it must know is written in one of them.
-- It works through the tasks in order, test-first, comparing each command's output with its Expected line, so every command needs one.
+- It works through the tasks in order, comparing each command's output with its Expected line, so every command needs one.
 - Ticked boxes and one commit per task are its progress record, so steps are checkboxes and every task ends in a commit.
 - Where the plan turns out wrong, it records a ruling and keeps going: the plan need not foresee everything, but it must say what done means.
 - It hands a step to a subagent only when the step is marked Delegable, so mark the steps that are mechanical and fully specified.
