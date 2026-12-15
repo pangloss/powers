@@ -109,6 +109,8 @@ Every plan starts with:
 **Delegable:** [optional: a step that is mechanical and fully specified]
 ````
 
+A test count in an Expected line is an estimate for the executor to stay close to, not a quota. Name each test for a behavior no other named test asserts: a count never justifies a test that repeats another's assertions, and reaching it never ends the testing that the work needs.
+
 The last task of every plan is a review pass: run the built-in code-review skill (`/code-review`) over the branch, fix the findings that matter (each fix test-first), and report the rest. The fixes go in a single commit; a finding gets a commit of its own only when its fix is extensive work. Drop the review pass when the user says so.
 
 ## Follow-Ups
