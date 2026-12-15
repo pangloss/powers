@@ -254,6 +254,13 @@ is the whole process.
 - Use elements-of-style:writing-clearly-and-concisely skill if available
 - Commit the design document to git
 
+**An experiment for a spec:**
+
+- Executable experiments are the planner's work: powers:writing-plans runs a spike for each decision that carries technical risk and keeps it beside the plan. A question that needs code to answer is normally written into the spec as an open question, with the default to plan on.
+- Run one for a spec only when a decision the spec must make cannot be made without it, and only after the user approves it. Ask first: name the decision, say why it cannot be left to the planner, and say what the experiment will try. This is not the spike path above, whose whole output is an answer.
+- Keep it as powers:writing-plans keeps a spike: one executable file in the directory the plan will use (default `docs/plans/YYYY-MM-DD-<feature-name>/`). The spec cites its path, the command that runs it and what the run showed.
+- That directory moves when the plan is executed, and the spec's path to it is updated then. Where a project forbids edits to an approved spec, the target of a link or a path is the exception.
+
 **Spec Self-Review:**
 After writing the spec document, look at it with fresh eyes:
 
